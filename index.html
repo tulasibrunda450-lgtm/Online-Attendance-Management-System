@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Attendance Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Attendance</h2>
+    <p class="logo">Management System</p>
+
+    <a href="#" onclick="showSection('dashboard')">Dashboard</a>
+    <a href="#" onclick="showSection('students')">Students</a>
+    <a href="#" onclick="showSection('attendance')">Mark Attendance</a>
+    <a href="#" onclick="showSection('reports')">Reports</a>
+</div>
+
+<div class="main">
+
+    <header>
+        <h2>Online Attendance System</h2>
+        <span>Admin Dashboard</span>
+    </header>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="section">
+        <h2>Dashboard</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Students</h3>
+                <h1 id="totalStudents">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Present Today</h3>
+                <h1 id="presentCount">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Absent Today</h3>
+                <h1 id="absentCount">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Attendance Rate</h3>
+                <h1 id="attendanceRate">0%</h1>
+            </div>
+        </div>
+
+        <h3>Welcome to Attendance Management System</h3>
+        <p>Manage students and monitor daily attendance.</p>
+    </section>
+
+    <!-- Students -->
+    <section id="students" class="section hidden">
+        <h2>Student Management</h2>
+
+        <div class="form">
+            <input type="text" id="roll" placeholder="Roll Number">
+            <input type="text" id="name" placeholder="Student Name">
+            <input type="text" id="course" placeholder="Course / Branch">
+
+            <button onclick="addStudent()">Add Student</button>
+        </div>
+
+        <input type="text" id="search"
+        placeholder="Search Student..."
+        oninput="displayStudents()">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+    </section>
+
+    <!-- Attendance -->
+    <section id="attendance" class="section hidden">
+        <h2>Mark Attendance</h2>
+
+        <label>Select Date:</label>
+        <input type="date" id="attendanceDate">
+
+        <button onclick="loadAttendance()">Load Students</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTable"></tbody>
+        </table>
+
+        <button onclick="saveAttendance()">Save Attendance</button>
+    </section>
+
+    <!-- Reports -->
+    <section id="reports" class="section hidden">
+        <h2>Attendance Reports</h2>
+
+        <button onclick="exportCSV()">Download CSV Report</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Total Classes</th>
+                    <th>Present</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody id="reportTable"></tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
